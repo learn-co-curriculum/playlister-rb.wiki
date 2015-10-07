@@ -72,3 +72,41 @@ This means that an artist should be added to the genres artist array, and the ge
     end
   end
 ```
+
+### Class Methods
+
++ We also want to keep track of all of the instances of our genres and artists. 
++ We can use a class constant or class variable and keep track of our instances upon initialization.
+
+```ruby
+# artist.rb 
+class Artist
+  @@all = []
+  attr_accessor :name, :songs, :genres 
+  def initialize
+    @songs = []
+    @genres = []
+    @@all.push(self)
+  end
+```
+
++ Now, we can build out an interface for our application to access that variable. We can build out methods like `reset` to clear it, `count` to give the count, and `all` to return the array.
+
+```ruby
+# artist.rb 
+
+  def self.all
+    @@all
+  end
+
+  def self.reset_artists
+    @@all = []
+  end
+
+  def self.count
+    @@all.count
+  end
+```
+
+Only add these for one, can copy/paste into other class. Pose question: wouldn't it be nice if we could define these methods once and include them in both classes...?
+ 
