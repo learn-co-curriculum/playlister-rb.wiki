@@ -67,7 +67,7 @@ This means that an artist should be added to the genres artist array, and the ge
     self.songs.push(song)
     song.artist = self
     if song.genre 
-      self.genres.push(song.genre) unless self.genres.include(song.genre)
+      self.genres.push(song.genre) unless self.genres.include?(song.genre)
       song.genre.artists.push(self) unless song.genre.artists.include?(self)
     end
   end
